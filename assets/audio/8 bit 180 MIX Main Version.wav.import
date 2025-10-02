@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bj30so6wmes6e"
+path="res://.godot/imported/8 bit 180 MIX Main Version.wav-4b74569124b96c18ad3306640a4ffdcc.sample"
+
+[deps]
+
+source_file="res://assets/audio/8 bit 180 MIX Main Version.wav"
+dest_files=["res://.godot/imported/8 bit 180 MIX Main Version.wav-4b74569124b96c18ad3306640a4ffdcc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

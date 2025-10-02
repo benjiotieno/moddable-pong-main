@@ -1,0 +1,65 @@
+[gd_scene load_steps=12 format=3 uid="uid://bel3lwsvc2uc3"]
+
+[ext_resource type="PackedScene" uid="uid://s7enbp56f256" path="res://components/paddles/basic_paddle.tscn" id="1_xxpg5"]
+[ext_resource type="PackedScene" uid="uid://cg1m4evi8c35o" path="res://components/other/spawner.tscn" id="3_spct4"]
+[ext_resource type="PackedScene" uid="uid://bn368pidqsqgs" path="res://rules_goals/game_logic.tscn" id="3_umelw"]
+[ext_resource type="PackedScene" uid="uid://bis7afjjuwypq" path="res://hud.tscn" id="4_4868o"]
+[ext_resource type="PackedScene" uid="uid://cg8ibi18um3vg" path="res://spaces/basic_space.tscn" id="4_nvjpm"]
+[ext_resource type="PackedScene" uid="uid://c7l70grmkauij" path="res://components/balls/basic_ball.tscn" id="4_rffv2"]
+[ext_resource type="AudioStream" uid="uid://bj30so6wmes6e" path="res://assets/audio/8 bit 180 MIX Main Version.wav" id="8_4c57u"]
+[ext_resource type="Texture2D" uid="uid://046meugtiywe" path="res://assets/textures/balls/sport-ball-isolated.png" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://bg8qfa6xrifm1" path="res://components/other/asteroid.tscn" id="8_kek77"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guyqd"]
+size = Vector2(10, 1080)
+
+[sub_resource type="SystemFont" id="SystemFont_24cl0"]
+
+[node name="Main" type="Node2D"]
+metadata/_edit_vertical_guides_ = [-933.0]
+
+[node name="BasicSpace" parent="." instance=ExtResource("4_nvjpm")]
+
+[node name="BasicPaddleLeft" parent="." instance=ExtResource("1_xxpg5")]
+position = Vector2(68, 531)
+scale = Vector2(1, 0.48000002)
+tint = Color(0.511023, 0.361749, 0.971889, 1)
+
+[node name="BasicPaddleRight" parent="." instance=ExtResource("1_xxpg5")]
+position = Vector2(1856, 522)
+scale = Vector2(1, 0.48000002)
+player = 1
+tint = Color(0.511023, 0.361749, 0.971889, 1)
+
+[node name="BallSpawner" parent="." groups=["ball spawners"] instance=ExtResource("3_spct4")]
+position = Vector2(967, 531)
+spawn_area = SubResource("RectangleShape2D_guyqd")
+life_time = 0.0
+
+[node name="BasicBall" parent="BallSpawner" instance=ExtResource("4_rffv2")]
+linear_velocity = Vector2(353.55338, 353.55338)
+tint = Color(0.509804, 0.360784, 0.972549, 1)
+
+[node name="GameLogic" parent="." instance=ExtResource("3_umelw")]
+
+[node name="HUD" parent="." instance=ExtResource("4_4868o")]
+font = SubResource("SystemFont_24cl0")
+
+[node name="Asteroid" parent="." instance=ExtResource("8_kek77")]
+position = Vector2(1441, 441.00006)
+scale = Vector2(0.55290407, 0.55290407)
+
+[node name="Asteroid2" parent="." instance=ExtResource("8_kek77")]
+position = Vector2(436.99997, 813)
+scale = Vector2(0.5199988, 0.5199988)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_4c57u")
+autoplay = true
+
+[node name="BasicBall" parent="." instance=ExtResource("4_rffv2")]
+position = Vector2(964, 759)
+scale = Vector2(1.0000073, 1.0000073)
+linear_velocity = Vector2(353.55338, 353.55338)
+size = 0.1
+texture = ExtResource("8_5vw27")
